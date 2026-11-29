@@ -1,0 +1,68 @@
+.petal-layer {
+  position: fixed;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  perspective: 1000px;
+}
+
+.rose-petal {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  opacity: 0;
+  pointer-events: none;
+  transform-origin: center;
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+  animation: rose-petal-fall var(--fall-duration) cubic-bezier(.27,.58,.34,1) forwards;
+}
+
+.rose-petal img {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 4px rgba(55, 34, 30, .15));
+  transform-style: preserve-3d;
+  animation: rose-petal-sway var(--sway-duration) ease-in-out infinite;
+}
+
+.rose-petal--landed {
+  position: absolute;
+  top: auto;
+  display: block;
+  max-width: none;
+  height: auto;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 4px rgba(55, 34, 30, .17));
+  transform-origin: center;
+}
+
+@keyframes rose-petal-fall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotateZ(var(--rotation-start));
+  }
+  8%, 86% { opacity: var(--opacity); }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--drift), var(--fall-distance), 0) rotateZ(var(--rotation-end));
+  }
+}
+
+@keyframes rose-petal-sway {
+  0%, 100% {
+    transform: perspective(700px) translateX(var(--sway-negative)) rotateX(var(--tilt-x-start)) rotateY(var(--tilt-start)) rotateZ(-10deg);
+  }
+  50% {
+    transform: perspective(700px) translateX(var(--sway)) rotateX(var(--tilt-x-end)) rotateY(var(--tilt-end)) rotateZ(10deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .petal-layer { display: none; }
+}
