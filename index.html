@@ -245,7 +245,7 @@
       position: fixed;
       right: 18px;
       bottom: calc(18px + env(safe-area-inset-bottom));
-      z-index: 45;
+      z-index: 49;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -485,11 +485,12 @@
       <button class="open-btn" id="openInvitation" type="button">Open invitation</button>
     </div>
   </div>
+  <button class="sound-toggle is-muted" id="soundToggle" type="button" aria-pressed="false"><span class="sound-icon" aria-hidden="true"><i></i><i></i><i></i></span><span class="sound-text">Play music</span></button>
 
   <main class="page">
     <section class="hero" id="home">
       <div class="inner">
-        <div class="topline"><span class="monogram" aria-label="Wedding monogram">M & A</span><button class="sound-toggle is-muted" id="soundToggle" type="button" aria-pressed="false"><span class="sound-icon" aria-hidden="true"><i></i><i></i><i></i></span><span class="sound-text">Play music</span></button></div>
+        <div class="topline"><span class="monogram" aria-label="Wedding monogram">M & A</span></div>
         <div class="hero-content">
           <p class="eyebrow">A celebration of love</p>
           <h2 class="names" data-couple>MARTIN<span>&amp;</span>ANN MARY</h2>
@@ -626,7 +627,7 @@ And now, we begin our favourite chapter yet: forever.
       galleryOne: "assets/gallery-1.jpg",
       galleryTwo: "assets/gallery-2.jpg",
       galleryThree: "assets/gallery-3.jpg",
-      galleryFour: "assets/couple-2.jpg"
+      galleryFour: "assets/gallery-4.jpg"
     };
 
     const $ = (selector) => document.querySelector(selector);
@@ -664,6 +665,7 @@ And now, we begin our favourite chapter yet: forever.
 
     const music = $('#weddingMusic');
     const soundButton = $('#soundToggle');
+    music.volume = 0.5;
     music.src = WEDDING.music;
     function setMusicState(isPlaying) {
       soundButton.classList.toggle('is-muted', !isPlaying);
